@@ -2,6 +2,8 @@ export type Team = 'blue' | 'red';
 
 export type GameStatus = 'playing' | 'blue_win' | 'red_win';
 
+export type Language = 'en' | 'ar';
+
 export interface MathQuestion {
   id: string;
   text: string;

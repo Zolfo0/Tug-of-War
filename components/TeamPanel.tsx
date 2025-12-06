@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MathQuestion, Team } from '../types';
+import { MathQuestion, Team, Language } from '../types';
 import { NumberPad } from './NumberPad';
 
 interface TeamPanelProps {
@@ -7,13 +7,15 @@ interface TeamPanelProps {
   question: MathQuestion;
   onAnswerSubmit: (isCorrect: boolean) => void;
   disabled: boolean;
+  language: Language;
 }
 
 export const TeamPanel: React.FC<TeamPanelProps> = ({ 
   team, 
   question, 
   onAnswerSubmit,
-  disabled 
+  disabled,
+  language
 }) => {
   const [input, setInput] = useState<string>('');
   const [feedback, setFeedback] = useState<'none' | 'correct' | 'wrong'>('none');
@@ -59,6 +61,11 @@ export const TeamPanel: React.FC<TeamPanelProps> = ({
     }
   };
 
+  const teamNameEn = isBlue ? 'Team 1' : 'Team 2';
+  const teamNameAr = isBlue ? 'الفريق ١' : 'الفريق ٢';
+  const teamName = language === 'ar' ? teamNameAr : teamNameEn;
+  const submitLabel = language === 'ar' ? 'اسحب' : 'PULL';
+
   return (
     <div className={`
       flex flex-col w-full max-w-md mx-auto bg-white rounded-2xl overflow-hidden shadow-xl border-2
@@ -67,26 +74,26 @@ export const TeamPanel: React.FC<TeamPanelProps> = ({
       ${disabled ? 'opacity-50 grayscale' : 'opacity-100'}
     `}>
       {/* Header */}
-      <div className={`py-4 px-6 text-center ${isBlue ? 'bg-blue-600' : 'bg-red-600'}`}>
-        <h2 className="text-xl font-black text-white uppercase tracking-widest">
-          {isBlue ? '1-Команда' : '2-Команда'}
+      <div className={`py-3 sm:py-4 px-6 text-center ${isBlue ? 'bg-blue-600' : 'bg-red-600'}`}>
+        <h2 className="text-lg sm:text-xl font-black text-white uppercase tracking-widest">
+          {teamName}
         </h2>
       </div>
 
-      <div className="p-6 flex flex-col gap-6">
+      <div className="p-4 sm:p-6 flex flex-col gap-4 sm:gap-6">
         {/* Question Display */}
         <div className={`
-          text-center py-6 px-4 rounded-xl border-2
+          text-center py-4 sm:py-6 px-4 rounded-xl border-2
           ${isBlue ? 'bg-blue-50 border-blue-200 text-blue-900' : 'bg-red-50 border-red-200 text-red-900'}
         `}>
-          <div className="text-3xl sm:text-4xl font-black font-mono tracking-tight">
+          <div className="text-3xl sm:text-4xl font-black font-mono tracking-tight" dir="ltr">
             {question.text}
           </div>
         </div>
 
         {/* Input Field */}
         <div className={`
-          relative h-16 w-full bg-yellow-100 border-2 rounded-lg flex items-center justify-center
+          relative h-14 sm:h-16 w-full bg-yellow-100 border-2 rounded-lg flex items-center justify-center
           ${feedback === 'wrong' ? 'border-red-500 animate-shake' : 'border-yellow-300'}
           ${feedback === 'correct' ? 'border-green-500 bg-green-100' : ''}
         `}>
@@ -109,6 +116,7 @@ export const TeamPanel: React.FC<TeamPanelProps> = ({
           onNumberClick={handleNumberClick}
           onClear={handleClear}
           onSubmit={handleSubmit}
+          submitLabel={submitLabel}
           disabled={disabled}
         />
       </div>

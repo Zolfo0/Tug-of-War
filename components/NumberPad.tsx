@@ -4,6 +4,7 @@ interface NumberPadProps {
   onNumberClick: (num: number) => void;
   onClear: () => void;
   onSubmit: () => void;
+  submitLabel: string;
   disabled?: boolean;
 }
 
@@ -11,6 +12,7 @@ export const NumberPad: React.FC<NumberPadProps> = ({
   onNumberClick, 
   onClear, 
   onSubmit, 
+  submitLabel,
   disabled = false 
 }) => {
   const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -22,7 +24,7 @@ export const NumberPad: React.FC<NumberPadProps> = ({
           <button
             key={num}
             onClick={() => !disabled && onNumberClick(num)}
-            className="h-14 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-lg shadow-sm border border-slate-200 text-xl font-bold text-slate-700 transition-colors"
+            className="h-12 sm:h-14 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-lg shadow-sm border border-slate-200 text-xl font-bold text-slate-700 transition-colors touch-manipulation"
             disabled={disabled}
           >
             {num}
@@ -32,7 +34,7 @@ export const NumberPad: React.FC<NumberPadProps> = ({
         {/* Bottom Row: Clear, 0, Submit */}
         <button
           onClick={onClear}
-          className="h-14 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white rounded-lg shadow-sm font-bold text-lg transition-colors"
+          className="h-12 sm:h-14 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white rounded-lg shadow-sm font-bold text-lg transition-colors touch-manipulation"
           disabled={disabled}
         >
           C
@@ -40,7 +42,7 @@ export const NumberPad: React.FC<NumberPadProps> = ({
         
         <button
           onClick={() => !disabled && onNumberClick(0)}
-          className="h-14 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-lg shadow-sm border border-slate-200 text-xl font-bold text-slate-700 transition-colors"
+          className="h-12 sm:h-14 bg-white hover:bg-slate-50 active:bg-slate-100 rounded-lg shadow-sm border border-slate-200 text-xl font-bold text-slate-700 transition-colors touch-manipulation"
           disabled={disabled}
         >
           0
@@ -48,10 +50,10 @@ export const NumberPad: React.FC<NumberPadProps> = ({
         
         <button
           onClick={onSubmit}
-          className="h-14 bg-cyan-500 hover:bg-cyan-600 active:bg-cyan-700 text-white rounded-lg shadow-sm font-bold text-sm uppercase tracking-wide transition-colors"
+          className="h-12 sm:h-14 bg-cyan-500 hover:bg-cyan-600 active:bg-cyan-700 text-white rounded-lg shadow-sm font-bold text-sm uppercase tracking-wide transition-colors touch-manipulation"
           disabled={disabled}
         >
-          Анга!
+          {submitLabel}
         </button>
       </div>
     </div>
